@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temu Backpack Redesign — Pretest v1</title>
+
+<style>
+:root {
+  --ink: #18252e;
+  --muted: #53636d;
+  --line: #dce2e4;
+  --accent: #b64716;
+  --tint: #fff3eb;
+  --bg: #f5f6f4;
+  --green: #176448;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+button, input, select { font: inherit; }
+
+button, a, input, select { outline-offset: 4px; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #1469b6;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  border-radius: 9px;
+  padding: 11px 19px;
+  font-weight: 650;
+  min-height: 46px;
+}
+
+button:hover {
+  border-color: #6b7b82;
+  background: #f1f4f3;
+}
+
+button.primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+button.primary:hover { background: #92380f; }
+
+button.link {
+  border: 0;
+  padding: 5px 0;
+  text-decoration: underline;
+  background: transparent;
+  min-height: 40px;
+}
+
+h1, h2, h3, p { margin-top: 0; }
+
+h1 {
+  font-size: 36px;
+  line-height: 1.2;
+  letter-spacing: -1.1px;
+  margin-bottom: 14px;
+}
+
+h2 { font-size: 23px; line-height: 1.3; }
+p { margin-bottom: 15px; }
+.muted, small { color: var(--muted); }
+small { font-size: 13px; }
+
+.lab {
+  background: #1c333b;
+  color: white;
+  text-align: center;
+  padding: 8px 20px;
+  font-size: 13px;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.head {
+  max-width: 1200px;
+  margin: auto;
+  padding: 19px 30px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand {
+  font-weight: 850;
+  font-size: 27px;
+  letter-spacing: -1px;
+  color: var(--accent);
+}
+
+.head .sub {
+  font-size: 14px;
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+}
+
+.head button { margin-left: auto; }
+
+.steps {
+  max-width: 1140px;
+  margin: 23px auto 0;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.step { padding: 5px 0; }
+
+.step.active {
+  color: var(--accent);
+  font-weight: 750;
+  border-bottom: 3px solid var(--accent);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 30px 48px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  font-weight: 750;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 28px;
+  align-items: start;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 26px;
+}
+
+.summary { position: sticky; top: 20px; }
+.summary h2 { font-size: 20px; }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+.total {
+  font-size: 21px;
+  font-weight: 750;
+  padding-top: 15px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.notice {
+  padding: 14px 17px;
+  border-radius: 8px;
+  background: #edf5f1;
+  color: #215c46;
+  margin: 15px 0;
+}
+
+.error {
+  background: #fff4eb;
+  border: 1px solid #a33f10;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  color: #713215;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.card .content { padding: 21px; }
+.card h2 { font-size: 20px; margin-bottom: 8px; }
+.card button { width: 100%; margin-top: 12px; }
+
+.bag {
+  height: 240px;
+  background: #eef1ed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bag svg {
+  width: 180px;
+  height: 220px;
+  filter: drop-shadow(0 12px 8px #142c3218);
+}
+
+.price { font-size: 23px; font-weight: 750; }
+
+.specs {
+  font-size: 14px;
+  padding-left: 19px;
+  color: var(--muted);
+  min-height: 84px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.toolbar label { font-size: 13px; }
+.toolbar input { width: 320px; max-width: 100%; }
+.toolbar select { min-width: 160px; }
+
+input, select {
+  border: 1px solid #8d9ba2;
+  border-radius: 7px;
+  padding: 10px 12px;
+  background: white;
+  min-height: 46px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+}
+
+.detail .bag { height: 315px; border-radius: 10px; }
+.detail .bag svg { height: 280px; width: 210px; }
+
+.options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0 18px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.option.selected {
+  border: 2px solid var(--accent);
+  background: var(--tint);
+}
+
+.swatch {
+  width: 15px;
+  height: 15px;
+  border-radius: 100%;
+  border: 1px solid #566;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.fields label { font-size: 14px; }
+.fields input { width: 100%; margin-top: 5px; }
+.full { grid-column: 1 / -1; }
+
+.item {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.item .bag {
+  width: 135px;
+  min-width: 135px;
+  height: 160px;
+  border-radius: 10px;
+}
+
+.item .bag svg { width: 110px; height: 145px; }
+
+.divider {
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+
+.radio {
+  display: block;
+  border: 1px solid var(--line);
+  padding: 17px;
+  border-radius: 10px;
+  margin: 12px 0;
+  font-weight: 500;
+}
+
+.radio input { min-height: auto; margin-right: 12px; }
+
+.success { max-width: 820px; margin: auto; }
+
+.mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 100%;
+  background: #e5f1e9;
+  color: var(--green);
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.reviewblock {
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reviewblock h2 { font-size: 18px; }
+.status { color: var(--green); font-weight: 650; }
+
+.foot {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 25px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.inline-error {
+  color: #9b2e0d;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.chip {
+  display: inline-block;
+  background: #ecf2f3;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+footer {
+  max-width: 1140px;
+  margin: 0 auto 25px;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 0 5px;
+}
+
+@media (max-width: 900px) {
+  .grid, .cards, .detail, .fields { grid-template-columns: 1fr; }
+  .summary { position: static; }
+  .detail .bag { height: 240px; }
+  .steps { padding: 0 22px; }
+  h1 { font-size: 29px; }
+  main { padding: 22px; }
+  .head { padding: 16px 22px; }
+  .head .sub { display: none; }
+  .full { grid-column: auto; }
+  .specs { min-height: 0; }
+}
+</style>
+</head>
+
+<body>
+<div class="lab">
+  Academic redesign · Fictional catalog and checkout ·
+  <strong>No purchase or charge</strong>
+</div>
+
+<header>
+  <div class="head">
+    <span class="brand">TEMU</span>
+    <span class="sub">Backpacks / shopping prototype</span>
+    <button onclick="resetApp()">Reset prototype</button>
+  </div>
+</header>
+
+<nav class="steps" aria-label="Shopping progress" id="steps"></nav>
+<main id="app"></main>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+
+<footer>
+  Pretest version 1.0 · CSE 463 · Illustrative product specifications,
+  inventory, delivery and prices. No data leaves this page.
+</footer>
+
+<script>
+"use strict";
+
+const catalog = [
+  {
+    id: 0,
+    name: "Campus Everyday Backpack",
+    price: 14.90,
+    laptop: 15.6,
+    liters: 22,
+    desc: "A padded laptop sleeve and two bottle pockets for classes and short trips."
+  },
+  {
+    id: 1,
+    name: "Commuter Travel Backpack",
+    price: 19.90,
+    laptop: 16,
+    liters: 28,
+    desc: "Extra packing space, a laptop sleeve and a front organizer for longer days."
+  },
+  {
+    id: 2,
+    name: "Compact Day Backpack",
+    price: 12.90,
+    laptop: 13,
+    liters: 16,
+    desc: "A smaller everyday bag. Its sleeve does not fit a 15-inch laptop."
+  }
+];
+
+const colors = {
+  Navy: "#304c65",
+  Black: "#333a3c",
+  Beige: "#b5a485"
+};
+
+let state;
+
+function fresh() {
+  return {
+    screen: 1,
+    product: 0,
+    color: "Navy",
+    qty: 1,
+    cart: null,
+    removed: null,
+    address: {
+      name: "",
+      street: "",
+      city: "",
+      region: "AZ",
+      zip: "",
+      phone: ""
+    },
+    payment: "Demo card ending 4242",
+    returnReview: false,
+    message: "",
+    filter: "all",
+    query: "backpacks",
+    sort: "recommended"
+  };
+}
+
+function esc(text) {
+  return String(text).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[character]));
+}
+
+function money(amount) {
+  return "$" + amount.toFixed(2);
+}
+
+function bag(color = "Navy") {
+  const c = colors[color] || colors.Navy;
+
+  return `
+    <div class="bag"
+         aria-label="${esc(color)} backpack illustration"
+         role="img">
+      <svg viewBox="0 0 200 250" aria-hidden="true">
+        <path d="M58 80Q28 108 40 215M142 80Q172 108 160 215"
+              fill="none" stroke="${c}" stroke-width="17"/>
+        <path d="M77 42V30Q100 8 123 30V42"
+              fill="none" stroke="${c}" stroke-width="10"/>
+        <rect x="43" y="40" width="114" height="185"
+              rx="38" fill="${c}"/>
+        <path d="M55 89Q100 68 145 89"
+              fill="none" stroke="#ffffff70" stroke-width="3"/>
+        <rect x="57" y="130" width="86" height="72"
+              rx="16" fill="#ffffff17"
+              stroke="#ffffff60" stroke-width="2"/>
+        <path d="M65 151H135"
+              stroke="#ffffffa0" stroke-width="3"/>
+        <rect x="90" y="100" width="22" height="8"
+              rx="3" fill="#e9e3d6"/>
+        <rect x="126" y="150" width="4" height="12"
+              rx="2" fill="#d8dfdb"/>
+      </svg>
+    </div>
+  `;
+}
+
+function costs() {
+  const item = state.cart
+    ? catalog[state.cart.product].price * state.cart.qty
+    : 0;
+
+  const shipping = item ? 2.99 : 0;
+  const tax = Math.round(item * 0.081 * 100) / 100;
+
+  return {
+    item,
+    shipping,
+    tax,
+    total: item + shipping + tax
+  };
+}
+
+function summary() {
+  const c = costs();
+  const product = state.cart ? catalog[state.cart.product] : null;
+
+  return `
+    <aside class="panel summary" aria-label="Order summary">
+      <h2>Order summary</h2>
+
+      ${product ? `
+        <p>
+          <strong>${esc(product.name)}</strong><br>
+          <small>
+            ${esc(state.cart.color)} · Quantity ${state.cart.qty}<br>
+            Fits up to ${product.laptop}-inch laptops
+          </small>
+        </p>
+      ` : ""}
+
+      <div class="row">
+        <span>Items</span><span>${money(c.item)}</span>
+      </div>
+
+      <div class="row">
+        <span>Delivery</span><span>${money(c.shipping)}</span>
+      </div>
+
+      <div class="row">
+        <span>Simulated tax (8.1%)</span><span>${money(c.tax)}</span>
+      </div>
+
+      <div class="row total">
+        <span>Total</span><span>${money(c.total)}</span>
+      </div>
+
+      <small>
+        All charges shown. Delivery in 3–5 days.<br>
+        These are fixed classroom estimates.
+      </small>
+
+      ${c.total > 30 ? `
+        <p class="inline-error">
+          This selection exceeds the scenario’s $30 budget.
+        </p>
+      ` : ""}
+    </aside>
+  `;
+}
+
+function announce(text) {
+  document.getElementById("live").textContent = text;
+}
+
+function nav(screen) {
+  if (screen >= 5 && !state.cart) {
+    screen = 4;
+  }
+
+  state.screen = screen;
+  state.message = "";
+  render();
+  window.scrollTo(0, 0);
+
+  const heading = document.querySelector("h1");
+
+  if (heading) {
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+  }
+}
+
+function render() {
+  const current = {
+    1: 0, 2: 1, 3: 1, 4: 2,
+    5: 3, 6: 4, 7: 5, 8: 6
+  }[state.screen];
+
+  const steps = [
+    "Browse", "Choose", "Cart", "Delivery",
+    "Payment", "Review", "Done"
+  ];
+
+  document.getElementById("steps").innerHTML = steps.map((step, index) => `
+    <span class="step ${index === current ? "active" : ""}"
+      ${index === current ? 'aria-current="step"' : ""}>
+      ${index + 1} ${step}
+    </span>
+    ${index < 6 ? '<span aria-hidden="true">›</span>' : ""}
+  `).join("");
+
+  const screens = {
+    1: browse,
+    2: details,
+    3: recovery,
+    4: cart,
+    5: delivery,
+    6: payment,
+    7: review,
+    8: confirmation
+  };
+
+  document.getElementById("app").innerHTML = screens[state.screen]();
+}
+
+/* S1: Results */
+
+function browse() {
+  let products = catalog.filter(product => {
+    const fits = state.filter !== "fits" || product.laptop >= 15;
+
+    const searchable =
+      `${product.name} ${product.desc} backpacks`.toLowerCase();
+
+    const matches =
+      !state.query ||
+      searchable.includes(state.query.toLowerCase());
+
+    return fits && matches;
+  });
+
+  if (state.sort === "price") {
+    products.sort((a, b) => a.price - b.price);
+  }
+
+  return `
+    <div class="eyebrow">S1 · Find a backpack</div>
+    <h1>A backpack that fits your day</h1>
+
+    <p class="muted">
+      Compare laptop fit, capacity and price.
+      Delivery is $2.99 per order; simulated tax is 8.1%
+      of the item subtotal.
+    </p>
+
+    <form class="toolbar" onsubmit="
+      event.preventDefault();
+      state.query = document.getElementById('search').value;
+      render();
+    ">
+      <div>
+        <label for="search">Search backpacks</label>
+        <input id="search" type="search" value="${esc(state.query)}">
+      </div>
+
+      <button type="submit">Search</button>
+
+      <div>
+        <label for="fit">Laptop fit</label>
+        <select id="fit" onchange="state.filter=this.value;render()">
+          <option value="all">All backpacks</option>
+          <option value="fits" ${state.filter === "fits" ? "selected" : ""}>
+            Fits a 15-inch laptop
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label for="sort">Sort</label>
+        <select id="sort" onchange="state.sort=this.value;render()">
+          <option value="recommended">Recommended</option>
+          <option value="price" ${state.sort === "price" ? "selected" : ""}>
+            Price low to high
+          </option>
+        </select>
+      </div>
+    </form>
+
+    <div class="cards">
+      ${products.map(product => `
+        <article class="card">
+          ${bag(product.id === 1 ? "Black" : product.id === 2 ? "Beige" : "Navy")}
+
+          <div class="content">
+            <h2>${product.name}</h2>
+            <div class="price">${money(product.price)}</div>
+
+            <ul class="specs">
+              <li>Fits up to ${product.laptop}-inch laptops</li>
+              <li>${product.liters} L capacity</li>
+              <li>
+                ${product.laptop < 15
+                  ? "Too small for a 15-inch laptop"
+                  : "Padded laptop sleeve"}
+              </li>
+            </ul>
+
+            <button class="primary" onclick="choose(${product.id})">
+              View ${product.id === 0 ? "Campus" : product.id === 1 ? "Commuter" : "Compact"} backpack
+            </button>
+          </div>
+        </article>
+      `).join("") || "<p>No matching backpacks. Try a broader search.</p>"}
+    </div>
+
+    <p class="foot">
+      Illustrative catalog for this redesign.
+      Product specifications and prices are not verified Temu listings.
+    </p>
+  `;
+}
+
+function choose(id) {
+  state.product = id;
+  state.color = "Navy";
+  state.qty = 1;
+  state.returnReview = false;
+  nav(2);
+}
+
+/* S2: Product options */
+
+function colorOptions() {
+  return Object.keys(colors).map(color => `
+    <button
+      type="button"
+      class="option ${color === state.color ? "selected" : ""}"
+      aria-pressed="${color === state.color}"
+      onclick="state.color='${color}';render()">
+      <span class="swatch" style="background:${colors[color]}"></span>
+      ${color}
+    </button>
+  `).join("");
+}
+
+function details() {
+  const product = catalog[state.product];
+
+  return `
+    <div class="eyebrow">S2 · Product and options</div>
+    <h1>${product.name}</h1>
+
+    <div class="panel detail">
+      ${bag(state.color)}
+
+      <div>
+        <span class="chip">
+          ${product.liters} L · Laptop sleeve up to ${product.laptop} inches
+        </span>
+
+        <p>${product.desc}</p>
+        <p class="price">${money(product.price)}</p>
+
+        ${product.laptop < 15 ? `
+          <p class="inline-error">
+            This bag does not meet a 15-inch laptop requirement.
+          </p>
+        ` : ""}
+
+        <p>Color: <strong>${state.color}</strong></p>
+
+        <div class="options" role="group" aria-label="Backpack color">
+          ${colorOptions()}
+        </div>
+
+        <small>
+          Color availability is checked when you add the backpack.
+        </small>
+
+        <p style="margin-top:16px">
+          <label for="quantity">Quantity</label>
+          <select id="quantity" onchange="state.qty=Number(this.value)">
+            ${[1, 2, 3].map(quantity => `
+              <option ${quantity === state.qty ? "selected" : ""}>
+                ${quantity}
+              </option>
+            `).join("")}
+          </select>
+        </p>
+
+        <small>
+          Delivery $2.99 per order · Simulated tax 8.1%<br>
+          Delivery estimate 3–5 days
+        </small>
+
+        <div class="actions">
+          <button class="primary" onclick="addToCart()">
+            ${state.cart ? "Update cart" : "Add to cart"}
+          </button>
+
+          <button onclick="nav(${state.cart ? 4 : 1})">
+            ${state.cart ? "Back to cart" : "Back to results"}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function addToCart() {
+  if (state.color === "Beige") {
+    nav(3);
+    return;
+  }
+
+  state.cart = {
+    product: state.product,
+    color: state.color,
+    qty: state.qty
+  };
+
+  state.removed = null;
+  nav(4);
+  state.message = "Backpack added. Your selected options are shown below.";
+  render();
+  announce(state.message);
+}
+
+/* S3: Recovery */
+
+function recovery() {
+  const product = catalog[state.product];
+
+  return `
+    <div class="eyebrow">S3 · Availability recovery</div>
+    <h1>Choose another color</h1>
+
+    <div class="panel">
+      <div class="error" role="alert">
+        <h2>Beige is unavailable</h2>
+
+        <p>
+          Your ${product.name} was not added in Beige.
+          Your product choice and quantity of ${state.qty} are saved.
+        </p>
+
+        <p style="margin:0">
+          Choose Navy or Black below to continue.
+          The unit price stays ${money(product.price)}.
+        </p>
+      </div>
+
+      <div class="detail">
+        ${bag("Beige")}
+
+        <div>
+          <h2>${product.name}</h2>
+
+          <p>
+            ${product.liters} L · Fits up to ${product.laptop}-inch laptops<br>
+            Quantity ${state.qty} · ${money(product.price)} each
+          </p>
+
+          <div class="options">
+            <button class="primary"
+                    onclick="state.color='Navy';addToCart()">
+              Use Navy and ${state.cart ? "update" : "add"}
+            </button>
+
+            <button onclick="state.color='Black';addToCart()">
+              Use Black and ${state.cart ? "update" : "add"}
+            </button>
+          </div>
+
+          <button class="link" onclick="nav(2)">
+            Return to product options
+          </button>
+
+          <p class="foot">
+            ${state.cart
+              ? "Your existing cart remains unchanged until you choose an available color."
+              : "No item has been added yet."}
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* S4: Cart */
+
+function editProduct() {
+  state.product = state.cart.product;
+  state.color = state.cart.color;
+  state.qty = state.cart.qty;
+  nav(2);
+}
+
+function cart() {
+  const product = state.cart ? catalog[state.cart.product] : null;
+
+  return `
+    <div class="eyebrow">S4 · Cart and correction</div>
+    <h1>Review your backpack</h1>
+
+    <div class="grid">
+      <section class="panel">
+        ${state.message ? `
+          <div class="notice" role="status">${state.message}</div>
+        ` : ""}
+
+        ${product ? `
+          <div class="item">
+            ${bag(state.cart.color)}
+
+            <div>
+              <h2>${product.name}</h2>
+              <p>
+                Color: <strong>${state.cart.color}</strong><br>
+                Laptop fit: up to ${product.laptop} inches<br>
+                Capacity: ${product.liters} L<br>
+                Unit price: ${money(product.price)}
+              </p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <label for="cartqty">Quantity</label>
+          <select id="cartqty" onchange="
+            state.cart.qty=Number(this.value);
+            render();
+            announce('Quantity and order total updated');
+          ">
+            ${[1, 2, 3].map(quantity => `
+              <option ${quantity === state.cart.qty ? "selected" : ""}>
+                ${quantity}
+              </option>
+            `).join("")}
+          </select>
+
+          <div class="actions">
+            <button onclick="editProduct()">Change product options</button>
+            <button onclick="removeItem()">Remove backpack</button>
+          </div>
+
+          <div class="actions">
+            <button class="primary"
+                    onclick="nav(${state.returnReview ? 7 : 5})">
+              ${state.returnReview
+                ? "Save and return to review"
+                : "Continue to delivery"}
+            </button>
+
+            <button onclick="state.returnReview=false;nav(1)">
+              Browse backpacks
+            </button>
+          </div>
+        ` : `
+          <h2>Your cart is empty</h2>
+
+          <p>
+            ${state.removed
+              ? "The backpack was removed. You can restore its product, color and quantity."
+              : "Choose a backpack to start your order."}
+          </p>
+
+          <div class="actions">
+            ${state.removed ? `
+              <button class="primary" onclick="undoRemove()">
+                Undo removal
+              </button>
+            ` : ""}
+
+            <button onclick="nav(1)">Browse backpacks</button>
+          </div>
+        `}
+      </section>
+
+      ${summary()}
+    </div>
+  `;
+}
+
+function removeItem() {
+  state.removed = { ...state.cart };
+  state.cart = null;
+  render();
+  announce("Backpack removed. Undo removal is available.");
+}
+
+function undoRemove() {
+  state.cart = { ...state.removed };
+  state.removed = null;
+  state.message = "Backpack restored with its previous color and quantity.";
+  render();
+  announce(state.message);
+}
+
+/* S5: Delivery */
+
+function demoAddress() {
+  state.address = {
+    name: "Alex Example",
+    street: "123 Sample Lane",
+    city: "Tempe",
+    region: "AZ",
+    zip: "85281",
+    phone: "202-555-0147"
+  };
+
+  render();
+}
+
+function saveField(element) {
+  state.address[element.name] = element.value;
+}
+
+function delivery() {
+  const address = state.address;
+
+  const fields = [
+    ["name", "Full name"],
+    ["phone", "Phone number"],
+    ["street", "Street address"],
+    ["city", "City"],
+    ["region", "State"],
+    ["zip", "ZIP code"]
+  ];
+
+  return `
+    <div class="eyebrow">S5 · Delivery</div>
+    <h1>Where should it go?</h1>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Delivery address</h2>
+
+        <p class="muted">
+          Use fictional details only.
+          This address is not verified or submitted.
+        </p>
+
+        <button onclick="demoAddress()" type="button">
+          Use fictional example address
+        </button>
+
+        <form id="deliveryform" onsubmit="submitDelivery(event)">
+          <div class="fields">
+            ${fields.map(([key, label]) => `
+              <label class="${key === "street" ? "full" : ""}">
+                ${label}
+
+                <input
+                  name="${key}"
+                  value="${esc(address[key])}"
+                  oninput="saveField(this)"
+                  required
+                  ${key === "zip"
+                    ? 'pattern="[0-9]{5}" title="Enter a five-digit ZIP code" inputmode="numeric"'
+                    : key === "phone"
+                      ? 'type="tel"'
+                      : 'type="text"'}
+                  autocomplete="off">
+              </label>
+            `).join("")}
+          </div>
+
+          <p class="foot">
+            Standard delivery · 3–5 days · $2.99<br>
+            Selections and entered fields stay saved when you go back.
+          </p>
+
+          <div class="actions">
+            <button class="primary" type="submit">
+              ${state.returnReview
+                ? "Save and return to review"
+                : "Continue to payment"}
+            </button>
+
+            <button type="button" onclick="nav(4)">
+              Back to cart
+            </button>
+          </div>
+        </form>
+      </section>
+
+      ${summary()}
+    </div>
+  `;
+}
+
+function submitDelivery(event) {
+  event.preventDefault();
+  nav(state.returnReview ? 7 : 6);
+}
+
+/* S6: Simulated payment */
+
+function payment() {
+  const methods = [
+    "Demo card ending 4242",
+    "Demo digital wallet"
+  ];
+
+  return `
+    <div class="eyebrow">S6 · Simulated payment</div>
+    <h1>Choose a demo payment method</h1>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Payment method</h2>
+
+        <p class="muted">
+          No real card details are needed.
+          Neither option connects to a payment service.
+        </p>
+
+        ${methods.map(method => `
+          <label class="radio">
+            <input
+              type="radio"
+              name="payment"
+              value="${method}"
+              ${state.payment === method ? "checked" : ""}
+              onchange="state.payment=this.value">
+            ${method}
+          </label>
+        `).join("")}
+
+        <div class="notice">
+          You will review your full order before confirming.
+        </div>
+
+        <div class="actions">
+          <button class="primary"
+                  onclick="state.returnReview=false;nav(7)">
+            ${state.returnReview
+              ? "Save and return to review"
+              : "Review order"}
+          </button>
+
+          <button onclick="nav(5)">Back to delivery</button>
+        </div>
+      </section>
+
+      ${summary()}
+    </div>
+  `;
+}
+
+/* S7: Review */
+
+function editAt(screen) {
+  state.returnReview = true;
+  nav(screen);
+}
+
+function review() {
+  const product = catalog[state.cart.product];
+  const address = state.address;
+
+  return `
+    <div class="eyebrow">S7 · Final review</div>
+    <h1>Check everything before confirming</h1>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="reviewblock">
+          <h2>Your backpack</h2>
+
+          <p>
+            <strong>${product.name}</strong><br>
+            ${state.cart.color} · Quantity ${state.cart.qty}<br>
+            Fits up to ${product.laptop}-inch laptops · ${product.liters} L
+          </p>
+
+          <button class="link" onclick="editAt(4)">
+            Edit backpack or quantity
+          </button>
+        </div>
+
+        <div class="reviewblock">
+          <h2>Delivery</h2>
+
+          <p>
+            ${esc(address.name)}<br>
+            ${esc(address.street)}<br>
+            ${esc(address.city)}, ${esc(address.region)} ${esc(address.zip)}<br>
+            ${esc(address.phone)}<br>
+            Standard delivery · 3–5 days
+          </p>
+
+          <button class="link" onclick="editAt(5)">
+            Edit delivery information
+          </button>
+        </div>
+
+        <h2>Payment</h2>
+        <p>${esc(state.payment)}</p>
+
+        <button class="link" onclick="editAt(6)">
+          Edit payment method
+        </button>
+
+        <div class="actions">
+          <button class="primary" onclick="nav(8)">
+            Confirm simulated order · ${money(costs().total)}
+          </button>
+        </div>
+
+        <p class="foot">
+          This confirms a classroom simulation.
+          No order is sent to Temu and no payment is taken.
+        </p>
+      </section>
+
+      ${summary()}
+    </div>
+  `;
+}
+
+/* S8: Confirmation */
+
+function confirmation() {
+  const product = catalog[state.cart.product];
+
+  return `
+    <div class="success">
+      <div class="eyebrow">S8 · Completion</div>
+
+      <section class="panel">
+        <div class="mark" aria-hidden="true">✓</div>
+
+        <p class="status" role="status">Simulation complete</p>
+        <h1>Your simulated order is confirmed</h1>
+
+        <p>No real order was placed and no payment was taken.</p>
+
+        <div class="divider"></div>
+
+        <div class="row">
+          <span>Demo order reference</span>
+          <strong>DEMO-463-001</strong>
+        </div>
+
+        <p>
+          <strong>${product.name}</strong><br>
+          ${state.cart.color} · Quantity ${state.cart.qty}<br>
+          ${esc(state.address.name)} ·
+          ${esc(state.address.city)}, ${esc(state.address.region)}<br>
+          Delivery estimate: 3–5 days
+        </p>
+
+        <div class="row total">
+          <span>Simulated total</span>
+          <span>${money(costs().total)}</span>
+        </div>
+
+        <p class="foot">
+          The demo reference is fixed and has no tracking function.
+        </p>
+
+        <div class="actions">
+          <button class="primary" onclick="resetApp()">
+            Start a new simulation
+          </button>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function resetApp() {
+  state = fresh();
+  render();
+  announce("Prototype reset to search results");
+  window.scrollTo(0, 0);
+}
+
+resetApp();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Temu Backpack Redesign — Pretest v1</title>
+<title>Temu Backpack Redesign — Revised v2.0</title>
 
 <style>
 :root {
@@ -430,7 +430,7 @@ footer {
 
 <body>
 <div class="lab">
-  Academic redesign · Fictional catalog and checkout ·
+  Revised version 2.0 · Fictional catalog and checkout ·
   <strong>No purchase or charge</strong>
 </div>
 
@@ -447,7 +447,7 @@ footer {
 <div id="live" class="sr" role="status" aria-live="polite"></div>
 
 <footer>
-  Pretest version 1.0 · CSE 463 · Illustrative product specifications,
+  Revised final version 2.0 · CSE 463 · Illustrative product specifications,
   inventory, delivery and prices. No data leaves this page.
 </footer>
 
@@ -558,6 +558,26 @@ function bag(color = "Navy") {
   `;
 }
 
+function selectionCosts(productId, quantity = 1) {
+  const item = catalog[productId].price * quantity;
+  const shipping = 2.99;
+  const tax = Math.round(item * 0.081 * 100) / 100;
+  return { item, shipping, tax, total: item + shipping + tax };
+}
+
+function selectionEstimate() {
+  const c = selectionCosts(state.product, state.qty);
+  return `<strong>${money(c.total)} total for ${state.qty}</strong><br>
+    <small>Items ${money(c.item)} + delivery ${money(c.shipping)} + simulated tax ${money(c.tax)}<br>
+    ${c.total <= 30 ? 'Within the $30 shopping budget.' : 'Above the $30 shopping budget.'}</small>`;
+}
+
+function updateSelectionQuantity(value) {
+  state.qty = Number(value);
+  document.getElementById('selection-total').innerHTML = selectionEstimate();
+  announce('Total updated to ' + money(selectionCosts(state.product, state.qty).total));
+}
+
 function costs() {
   const item = state.cart
     ? catalog[state.cart.product].price * state.cart.qty
@@ -647,7 +667,7 @@ function nav(screen) {
 function render() {
   const current = {
     1: 0, 2: 1, 3: 1, 4: 2,
-    5: 3, 6: 4, 7: 5, 8: 6
+    5: 3, 6: 4, 7: 5, 8: 6, 9: 5
   }[state.screen];
 
   const steps = [
@@ -671,7 +691,8 @@ function render() {
     5: delivery,
     6: payment,
     7: review,
-    8: confirmation
+    8: confirmation,
+    9: finalCheck
   };
 
   document.getElementById("app").innerHTML = screens[state.screen]();
@@ -703,8 +724,8 @@ function browse() {
 
     <p class="muted">
       Compare laptop fit, capacity and price.
-      Delivery is $2.99 per order; simulated tax is 8.1%
-      of the item subtotal.
+      Compare the complete cost for one backpack, including $2.99 delivery and 8.1% simulated tax.
+      Your shopping budget is $30 total.
     </p>
 
     <form class="toolbar" onsubmit="
@@ -747,7 +768,12 @@ function browse() {
 
           <div class="content">
             <h2>${product.name}</h2>
-            <div class="price">${money(product.price)}</div>
+            <div class="price">${money(product.price)} item price</div>
+            <p class="notice" style="margin:10px 0 16px">
+              <strong>${money(selectionCosts(product.id).total)} total for one</strong><br>
+              <small>Includes delivery and simulated tax.<br>
+              ${selectionCosts(product.id).total <= 30 ? 'Within your $30 budget' : 'Above your $30 budget'}</small>
+            </p>
 
             <ul class="specs">
               <li>Fits up to ${product.laptop}-inch laptops</li>
@@ -833,7 +859,7 @@ function details() {
 
         <p style="margin-top:16px">
           <label for="quantity">Quantity</label>
-          <select id="quantity" onchange="state.qty=Number(this.value)">
+          <select id="quantity" onchange="updateSelectionQuantity(this.value)">
             ${[1, 2, 3].map(quantity => `
               <option ${quantity === state.qty ? "selected" : ""}>
                 ${quantity}
@@ -842,10 +868,10 @@ function details() {
           </select>
         </p>
 
-        <small>
-          Delivery $2.99 per order · Simulated tax 8.1%<br>
-          Delivery estimate 3–5 days
-        </small>
+        <div id="selection-total" class="notice" role="status" aria-live="polite">
+          ${selectionEstimate()}
+        </div>
+        <small>Delivery estimate 3–5 days. Fixed classroom estimates.</small>
 
         <div class="actions">
           <button class="primary" onclick="addToCart()">
@@ -1064,6 +1090,9 @@ function demoAddress() {
   };
 
   render();
+  announce("Example address filled. You can edit it or continue to payment.");
+  const first = document.querySelector('input[name="name"]');
+  if (first) first.focus();
 }
 
 function saveField(element) {
@@ -1084,20 +1113,25 @@ function delivery() {
 
   return `
     <div class="eyebrow">S5 · Delivery</div>
-    <h1>Where should it go?</h1>
+    <h1>Add a fictional delivery address</h1>
 
     <div class="grid">
       <section class="panel">
         <h2>Delivery address</h2>
 
         <p class="muted">
-          Use fictional details only.
-          This address is not verified or submitted.
+          Choose either way to continue: fill the form automatically with the example
+          below, or enter your own made-up details. Both work for this simulation.
+          Do not use real personal information.
         </p>
 
-        <button onclick="demoAddress()" type="button">
-          Use fictional example address
+        <button class="primary" onclick="demoAddress()" type="button" aria-describedby="address-help">
+          Fill all fields with example details
         </button>
+        <p id="address-help" class="foot" style="margin-top:10px">
+          This fills every field for you. You can edit any example detail afterward.
+          Nothing is verified or sent.
+        </p>
 
         <form id="deliveryform" onsubmit="submitDelivery(event)">
           <div class="fields">
@@ -1183,7 +1217,8 @@ function payment() {
         `).join("")}
 
         <div class="notice">
-          You will review your full order before confirming.
+          Your order is not confirmed yet. Choose a demo method, then review your
+          order and continue to the final confirmation. You can still make changes.
         </div>
 
         <div class="actions">
@@ -1216,7 +1251,9 @@ function review() {
 
   return `
     <div class="eyebrow">S7 · Final review</div>
-    <h1>Check everything before confirming</h1>
+    <h1>Review your order before the final check</h1>
+    <p class="notice" role="status">Order not confirmed. Review the details at your own pace.
+      You can change your backpack, address or payment before the final confirmation.</p>
 
     <div class="grid">
       <section class="panel">
@@ -1258,20 +1295,64 @@ function review() {
         </button>
 
         <div class="actions">
-          <button class="primary" onclick="nav(8)">
-            Confirm simulated order · ${money(costs().total)}
+          <button class="primary" onclick="nav(9)">
+            Continue to final confirmation
           </button>
         </div>
 
         <p class="foot">
-          This confirms a classroom simulation.
-          No order is sent to Temu and no payment is taken.
+          The next screen gives you one more chance to review or return to make changes.
+          Only the final confirmation completes the simulation. There is no time limit.
         </p>
       </section>
 
       ${summary()}
     </div>
   `;
+}
+
+/* S7a: Deliberate final confirmation, added after participant testing */
+function finalCheck() {
+  const product = catalog[state.cart.product];
+  const address = state.address;
+  return `
+    <div class="eyebrow">S7a · Final confirmation</div>
+    <h1>Ready to confirm your simulated order?</h1>
+    <p class="notice" role="status"><strong>Not confirmed yet.</strong>
+      Take as long as you need. Confirm below when the details are right,
+      or return to review and make changes.</p>
+    <div class="grid">
+      <section class="panel">
+        <div class="reviewblock">
+          <h2>Backpack and options</h2>
+          <p><strong>${esc(product.name)}</strong><br>
+            ${esc(state.cart.color)} · Quantity ${state.cart.qty}<br>
+            Fits up to ${product.laptop}-inch laptops · ${product.liters} L</p>
+        </div>
+        <div class="reviewblock">
+          <h2>Fictional delivery</h2>
+          <p>${esc(address.name)}<br>${esc(address.street)}<br>
+            ${esc(address.city)}, ${esc(address.region)} ${esc(address.zip)}<br>
+            ${esc(address.phone)}<br>Standard delivery · 3–5 days</p>
+        </div>
+        <h2>Demo payment</h2>
+        <p>${esc(state.payment)}</p>
+        <div class="actions">
+          <button class="primary" onclick="confirmOrder()">
+            Confirm simulated order · ${money(costs().total)}
+          </button>
+          <button onclick="nav(7)">Return to review and make changes</button>
+        </div>
+        <p class="foot">No real purchase or charge occurs. This completes only the classroom simulation.</p>
+      </section>
+      ${summary()}
+    </div>`;
+}
+
+function confirmOrder() {
+  if (state.screen !== 9 || !state.cart) return;
+  nav(8);
+  announce("Simulation complete. Your simulated order is confirmed. No real purchase or charge occurred.");
 }
 
 /* S8: Confirmation */
@@ -1289,7 +1370,8 @@ function confirmation() {
         <p class="status" role="status">Simulation complete</p>
         <h1>Your simulated order is confirmed</h1>
 
-        <p>No real order was placed and no payment was taken.</p>
+        <p><strong>The purchase task is finished.</strong> No further action is needed.
+          No real order was placed and no payment was taken.</p>
 
         <div class="divider"></div>
 
